@@ -1,5 +1,11 @@
-# Tameru Backend
+# Tameru
 
+## Frontend
+Nothing
+
+---
+
+## Backend
 ### 1. Install Dependencies
 
 ```bash
