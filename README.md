@@ -34,7 +34,7 @@ node init_db.js
 ### 4. Start the Server
 
 ```bash
-node server.js
+npm run dev
 ```
 
 The API will be available at: **`http://localhost:5000`**
