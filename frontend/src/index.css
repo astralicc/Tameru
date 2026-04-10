@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme {
+  /* Ini mendefinisikan bahwa utility 'font-sans' akan menggunakan Poppins */
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+  --color-ungu-muda: #BA68C8;
+  --color-ungu-tua: #534AB7;
+  --color-bg-tameru: #E8D7F8;
+}
+
+@layer base {
+  :root {
+    line-height: 1.5;
+    font-weight: 400;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    scrollbar-color: #BA68C8 #E8D7F8;
+    scrollbar-width: thin; /* Bisa 'auto', 'thin', atau 'none' */
+    @apply font-sans bg-white text-gray-900 dark:bg-gray-950 dark:text-white;
+  }
+}
+
+/* Custom Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 10px; /* Lebar scrollbar vertical */
+  height: 10px; /* Tinggi scrollbar horizontal */
+}
+
+/* Bagian Track (Latar belakang scrollbar) */
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  /* Kalau mau matching dengan background Landing kamu: */
+  /* background: #E8D7F8; */
+}
+
+/* Bagian Thumb (Batang yang digeser) */
+::-webkit-scrollbar-thumb {
+  background: #BA68C8; /* Pakai warna ungu-muda kamu */
+  border-radius: 10px;
+  border: 2px solid #f1f1f1; /* Memberikan jarak/padding tipis */
+}
+
+/* Saat di-hover */
+::-webkit-scrollbar-thumb:hover {
+  background: #534AB7; /* Pakai warna ungu-tua saat disentuh mouse */
+}
