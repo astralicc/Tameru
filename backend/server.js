@@ -40,8 +40,6 @@ app.use('/api/transactions', transactionRoutes);
 app.use('/api/categories', categoryRoutes);
 app.use('/api/reports', reportRoutes);
 
-// Swagger temporarily disabled -
-
 const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {

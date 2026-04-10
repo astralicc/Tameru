@@ -15,17 +15,24 @@ npm install
 
 ### 2. Configure Environment Variables
 
-Before copying the environment variables, please edit the `.env` file in this folder. The default values of the environment variables:
+Copy the example env file and fill in your own values:
+
+```bash
+cp .env.example .env
+```
+
+Then edit `backend/.env`:
 
 ```env
 PORT=5000
 DB_HOST=localhost
 DB_USER=root
-DB_PASSWORD=
+DB_PASSWORD=your_mysql_password
 DB_NAME=tameru_db
+JWT_SECRET=your_super_secret_jwt_key_here
 ```
 
-Change `DB_USER` / `DB_PASSWORD` to match your MySQL setup.
+> **Note:** `.env` is git-ignored and will never be committed. Never share it publicly.
 
 ### 3. Initialize the Database
 
@@ -44,7 +51,6 @@ npm run dev
 ```
 
 The API will be available at: **`http://localhost:5000`**
-API docs (Uses Swagger UI): **`http://localhost:5000/api-docs`**
 
 ---
 
@@ -67,9 +73,8 @@ backend/
 │   └── reports.js
 ├── db.js                        # MySQL connection pool
 ├── server.js                    # Express entry point
-├── swagger.js                   # Swagger/OpenAPI config
 ├── init_db.js                   # DB initializer script
-└── .env                         # Environment variables
+└── .env.example                 # Environment variable template (copy to .env)
 ```
 
 ---
@@ -226,12 +231,6 @@ Visit **`http://localhost:5000/api/reports/export`** in your browser while logge
 
 ---
 
-## Testing with Swagger UI
-
-1. Open **`http://localhost:5000/api-docs`** in your browser.
-2. Use `POST /api/auth/login` to log in — the session cookie is set automatically by your browser.
-3. You can test all protected routes directly in the Swagger UI.
-
 ---
 
 ## Dependencies
@@ -246,5 +245,3 @@ Visit **`http://localhost:5000/api/reports/export`** in your browser while logge
 | `cors`                  | Cross-Origin Resource Sharing        |
 | `dotenv`                | Environment variable loading         |
 | `fast-csv`              | CSV export streaming                 |
-| `swagger-jsdoc`         | Generate OpenAPI spec from JSDoc     |
-| `swagger-ui-express`    | Serve Swagger UI                     |
