@@ -4,14 +4,14 @@ const bcrypt = require('bcrypt');
 exports.register = async (req, res) => {
   try {
     const { name, email, password } = req.body;
-    
+
     if (!name || !email || !password) {
       return res.status(400).json({ message: 'Name, email, and password are required' });
     }
 
     const [existing] = await pool.query('SELECT * FROM users WHERE email = ?', [email]);
     if (existing.length > 0) {
-      return res.status(400).json({ message: 'Email already exists' });
+      return res.status(400).json({ message: 'Email is already registered' });
     }
 
     const salt = await bcrypt.genSalt(10);
@@ -22,14 +22,13 @@ exports.register = async (req, res) => {
       [name, email, password_hash]
     );
 
-    // Create session
     req.session.userId = result.insertId;
     req.session.name = name;
     req.session.email = email;
 
     req.session.save((err) => {
       if (err) console.error('Session save error:', err);
-      res.status(201).json({ message: 'Registered successfully', user: { id: result.insertId, name, email } });
+      res.status(201).json({ message: 'Registration successful', user: { id: result.insertId, name, email } });
     });
   } catch (err) {
     console.error('Register error:', err);
@@ -57,7 +56,6 @@ exports.login = async (req, res) => {
       return res.status(400).json({ message: 'Invalid credentials' });
     }
 
-    // Set session
     req.session.userId = user.id;
     req.session.name = user.name;
     req.session.email = user.email;
@@ -82,9 +80,27 @@ exports.logout = (req, res) => {
   });
 };
 
-exports.me = (req, res) => {
+exports.me = async (req, res) => {
   if (!req.session.userId) {
     return res.status(401).json({ message: 'Not authenticated' });
   }
-  res.json({ id: req.session.userId, name: req.session.name, email: req.session.email });
+  try {
+    const [users] = await pool.query(
+      'SELECT id, name, email, hitung_streak FROM users WHERE id = ?',
+      [req.session.userId]
+    );
+    if (users.length === 0) {
+      return res.status(404).json({ message: 'User not found' });
+    }
+    const user = users[0];
+    res.json({
+      id: user.id,
+      name: user.name,
+      email: user.email,
+      hitung_streak: user.hitung_streak,
+    });
+  } catch (err) {
+    console.error('Get user error:', err);
+    res.status(500).json({ message: 'Server error' });
+  }
 };

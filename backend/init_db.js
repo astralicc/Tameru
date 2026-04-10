@@ -9,21 +9,23 @@ async function initDB() {
       password: process.env.DB_PASSWORD || ''
     });
 
-    console.log('Connected to MySQL server.');
+console.log('Terhubung ke server MySQL.');
 
     // Warning: We are dropping the old db to cleanly transition to V2
     await connection.query(`DROP DATABASE IF EXISTS tameru_db`);
     await connection.query(`CREATE DATABASE tameru_db`);
-    console.log('Database tameru_db recreated.');
+console.log('Database tameru_db dibuat ulang.');
 
     await connection.changeUser({ database: 'tameru_db' });
 
     const createUsersTable = `
-      CREATE TABLE users (
+CREATE TABLE users (
         id INT AUTO_INCREMENT PRIMARY KEY,
         name VARCHAR(255) NOT NULL,
         email VARCHAR(255) NOT NULL UNIQUE,
         password_hash VARCHAR(255) NOT NULL,
+hitung_streak INT DEFAULT 0,
+        terakhir_diperbarui_streak DATE NULL,
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       )
     `;

@@ -10,11 +10,11 @@ exports.getSummary = async (req, res) => {
       FROM transactions WHERE user_id = ?
     `, [req.session.userId]);
 
-    const income = rows[0].total_income || 0;
-    const expense = rows[0].total_expense || 0;
-    const balance = income - expense;
+    const total_income = parseFloat(rows[0].total_income) || 0;
+    const total_expense = parseFloat(rows[0].total_expense) || 0;
+    const balance = total_income - total_expense;
 
-    res.json({ income, expense, balance });
+    res.json({ total_income, total_expense, balance });
   } catch (err) {
     console.error(err);
     res.status(500).json({ message: 'Server error' });

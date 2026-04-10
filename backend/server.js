@@ -9,7 +9,6 @@ const authRoutes = require('./routes/auth');
 const transactionRoutes = require('./routes/transactions');
 const categoryRoutes = require('./routes/categories');
 const reportRoutes = require('./routes/reports');
-const swaggerDocs = require('./swagger');
 
 const app = express();
 
@@ -41,11 +40,10 @@ app.use('/api/transactions', transactionRoutes);
 app.use('/api/categories', categoryRoutes);
 app.use('/api/reports', reportRoutes);
 
-// Setup Swagger UI Documentation
-swaggerDocs(app);
+// Swagger temporarily disabled -
 
 const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
-  console.log(`Server is running on port ${PORT}`);
+  console.log(`Server is running on port http://localhost:${PORT}`);
 });

@@ -53,9 +53,10 @@ API docs (Uses Swagger UI): **`http://localhost:5000/api-docs`**
 ```
 backend/
 ├── controllers/
-│   ├── authController.js        # Register, Login, Logout, User
+│   ├── authController.js        # Register, Login, Logout, User, Streak
 │   ├── categoryController.js    # Get & Add categories
-│   ├── transactionController.js # CRUD for transactions
+│   ├── transactionController.js # CRUD for transactions + Streak updates
+│   ├── streakController.js      # Streak details
 │   └── reportController.js      # Analytics & CSV export
 ├── middleware/
 │   └── authMiddleware.js        # Session-based auth guard
@@ -82,9 +83,19 @@ backend/
 | POST   | `/api/auth/register` | Register a new user              | ❌             |
 | POST   | `/api/auth/login`    | Login with email & password      | ❌             |
 | POST   | `/api/auth/logout`   | Destroy session and log out      | ✅             |
-| GET    | `/api/auth/me`       | Get current logged-in user info  | ✅             |
+| GET    | `/api/auth/me`       | Get current logged-in user info + streak | ✅             |
+| GET    | `/api/auth/streak`   | Get detailed streak info             | ✅             |
 
 ### Usage Examples
+**`/me` Response:**
+```json
+{
+  "id": 1,
+  "name": "John Doe",
+  "email": "john@example.com",
+  "streak_count": 3
+}
+**
 #### Register Body
 ```json
 {
