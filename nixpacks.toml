@@ -1,0 +1,12 @@
+[install]
+cmds = ['npm install']
+
+[build]
+cmds = ['cd backend && npm install']
+
+[setup]
+nixPkgs = ['nodejs', 'npm']
+nodeCanvasDeps = true
+
+[start]
+cmd = 'cd backend && node server.js'
