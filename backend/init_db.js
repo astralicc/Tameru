@@ -3,23 +3,37 @@ require('dotenv').config();
 
 async function initDB() {
   try {
-    const connection = await mysql.createConnection({
-      host: process.env.DB_HOST || 'localhost',
-      user: process.env.DB_USER || 'root',
-      password: process.env.DB_PASSWORD || ''
-    });
+    const dbName = process.env.MYSQLDATABASE || process.env.DB_NAME || 'tameru_db';
+    
+    let connection;
+    if (process.env.MYSQL_URL) {
+      // Connect using URL (includes database name)
+      connection = await mysql.createConnection(process.env.MYSQL_URL);
+      console.log('Terhubung ke MySQL via MYSQL_URL.');
+    } else {
+      connection = await mysql.createConnection({
+        host: process.env.MYSQLHOST || process.env.DB_HOST || 'localhost',
+        user: process.env.MYSQLUSER || process.env.DB_USER || 'root',
+        password: process.env.MYSQLPASSWORD || process.env.DB_PASSWORD || '',
+        port: process.env.MYSQLPORT || 3306
+      });
+      console.log('Terhubung ke server MySQL.');
+      
+      // Try to create database if it doesn't exist (might fail on some RDS-like hosts)
+      try {
+        await connection.query(`CREATE DATABASE IF NOT EXISTS ${dbName}`);
+        console.log(`Database ${dbName} dipastikan ada.`);
+      } catch (err) {
+        console.warn(`Gagal membuat database ${dbName} (mungkin sudah ada atau tidak ada izin):`, err.message);
+      }
+      
+      await connection.changeUser({ database: dbName });
+    }
 
-    console.log('Terhubung ke server MySQL.');
-
-    // Warning: We are dropping the old db to cleanly transition to V2
-    await connection.query(`DROP DATABASE IF EXISTS tameru_db`);
-    await connection.query(`CREATE DATABASE tameru_db`);
-    console.log('Database tameru_db dibuat ulang.');
-
-    await connection.changeUser({ database: 'tameru_db' });
+    console.log(`Menggunakan database: ${dbName}`);
 
     const createUsersTable = `
-CREATE TABLE users (
+CREATE TABLE IF NOT EXISTS users (
         id INT AUTO_INCREMENT PRIMARY KEY,
         name VARCHAR(255) NOT NULL,
         email VARCHAR(255) NOT NULL UNIQUE,
@@ -35,7 +49,7 @@ CREATE TABLE users (
     console.log('Users table created.');
 
     const createCategoriesTable = `
-      CREATE TABLE categories (
+      CREATE TABLE IF NOT EXISTS categories (
         id INT AUTO_INCREMENT PRIMARY KEY,
         user_id INT NULL,
         name VARCHAR(100) NOT NULL,
@@ -47,7 +61,7 @@ CREATE TABLE users (
     console.log('Categories table created.');
 
     const createTransactionsTable = `
-      CREATE TABLE transactions (
+      CREATE TABLE IF NOT EXISTS transactions (
         id INT AUTO_INCREMENT PRIMARY KEY,
         user_id INT NOT NULL,
         category_id INT NOT NULL,
