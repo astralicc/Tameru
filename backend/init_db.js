@@ -26,6 +26,8 @@ CREATE TABLE users (
         password_hash VARCHAR(255) NOT NULL,
 hitung_streak INT DEFAULT 0,
         terakhir_diperbarui_streak DATE NULL,
+        reset_token VARCHAR(255) NULL,
+        reset_token_expiry DATETIME NULL,
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       )
     `;

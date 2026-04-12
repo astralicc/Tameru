@@ -8,5 +8,7 @@ router.post('/login', authController.login);
 router.post('/logout', authController.logout);
 router.get('/me', authController.me);
 router.get('/streak', streakController.getStreak);
+router.post('/forgot-password', authController.forgotPassword);
+router.post('/reset-password', authController.resetPassword);
 
 module.exports = router;
