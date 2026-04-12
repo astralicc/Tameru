@@ -161,21 +161,73 @@ backend/
 
 ### Auth
 
-#### Forgot Password
+#### Register
+
 ```js
-// POST /api/auth/forgot-password
-body: { "email": "user@example.com" }
-// Response: { "message": "Jika ada akun... tautan telah dikirimkan." }
+// POST /api/auth/register
+const res = await fetch('http://localhost:5000/api/auth/register', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  credentials: 'include',
+  body: JSON.stringify({
+    name: 'Budi',
+    email: 'budi@email.com',
+    password: 'rahasia123'
+  })
+});
+const data = await res.json();
+// { message: 'Pendaftaran berhasil', user: { id: 1, name: 'Budi', email: 'budi@email.com' } }
 ```
 
-#### Reset Password
+#### Login
+
 ```js
-// POST /api/auth/reset-password
-body: { 
-  "token": "secret_token_from_email",
-  "newPassword": "newpassword123" 
-}
-// Response: { "message": "Kata sandi berhasil direset." }
+// POST /api/auth/login
+const res = await fetch('http://localhost:5000/api/auth/login', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  credentials: 'include',
+  body: JSON.stringify({
+    email: 'budi@email.com',
+    password: 'rahasia123'
+  })
+});
+const data = await res.json();
+// { message: 'Logged in successfully', user: { id: 1, name: 'Budi', email: 'budi@email.com' } }
+```
+
+#### Logout
+
+```js
+// POST /api/auth/logout
+const res = await fetch('http://localhost:5000/api/auth/logout', {
+  method: 'POST',
+  credentials: 'include'
+});
+const data = await res.json();
+// { message: 'Logged out successfully' }
+```
+
+#### Get current user (`/me`)
+
+```js
+// GET /api/auth/me
+const res = await fetch('http://localhost:5000/api/auth/me', {
+  credentials: 'include'
+});
+const data = await res.json();
+// { id: 1, name: 'Budi', email: 'budi@email.com', hitung_streak: 3 }
+```
+
+#### Get streak
+
+```js
+// GET /api/auth/streak
+const res = await fetch('http://localhost:5000/api/auth/streak', {
+  credentials: 'include'
+});
+const data = await res.json();
+// { hitung_streak: 3, terakhir_diperbarui_streak: '2026-04-10' }
 ```
 
 ---
