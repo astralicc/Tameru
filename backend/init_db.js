@@ -5,11 +5,13 @@ async function initDB() {
   try {
     const dbName = process.env.MYSQLDATABASE || process.env.DB_NAME || 'tameru_db';
     
+    // Prefer Public URL for local development compatibility
+    const connectionUri = process.env.MYSQL_PUBLIC_URL || process.env.MYSQL_URL;
+    
     let connection;
-    if (process.env.MYSQL_URL) {
-      // Connect using URL (includes database name)
-      connection = await mysql.createConnection(process.env.MYSQL_URL);
-      console.log('Terhubung ke MySQL via MYSQL_URL.');
+    if (connectionUri) {
+      connection = await mysql.createConnection(connectionUri);
+      console.log('Terhubung ke MySQL via URI.');
     } else {
       connection = await mysql.createConnection({
         host: process.env.MYSQLHOST || process.env.DB_HOST || 'localhost',

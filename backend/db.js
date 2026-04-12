@@ -2,8 +2,8 @@ const mysql = require('mysql2/promise');
 require('dotenv').config();
 
 const pool = mysql.createPool({
-  // Prefer Railway's MYSQL_URL or individual MYSQL variables if they exist
-  uri: process.env.MYSQL_URL, // Simplest way if using a connection string
+  // Prefer Railway's MYSQL_PUBLIC_URL or MYSQL_URL or individual MYSQL variables if they exist
+  uri: process.env.MYSQL_PUBLIC_URL || process.env.MYSQL_URL, // Simplest way if using a connection string
   host: process.env.MYSQLHOST || process.env.DB_HOST || 'localhost',
   user: process.env.MYSQLUSER || process.env.DB_USER || 'root',
   password: process.env.MYSQLPASSWORD || process.env.DB_PASSWORD || '',
