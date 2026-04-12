@@ -2,7 +2,8 @@
   "name": "tameru-root",
   "private": true,
   "scripts": {
-    "start": "node backend/server.js",
+    "start": "cd backend && npm install && node server.js",
     "build": "cd backend && npm install"
   }
+
 }

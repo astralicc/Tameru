@@ -59,6 +59,12 @@ app.use('/api/transactions', transactionRoutes);
 app.use('/api/categories', categoryRoutes);
 app.use('/api/reports', reportRoutes);
 
+// Health Check Route for Railway
+app.get('/', (req, res) => {
+  res.status(200).send('Tameru API is running');
+});
+
+
 if (require.main === module) {
   const PORT = process.env.PORT || 5000;
   app.listen(PORT, () => {
