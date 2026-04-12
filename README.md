@@ -27,6 +27,7 @@ REST API backend for **Tameru**. Built with **Node.js**, **Express**, and **MySQ
   - [Category Examples](#categories)
   - [Report Examples](#reports)
 - [Streak System](#streak-system)
+- [Email System (Nodemailer)](#email-system-nodemailer)
 - [Security Measures](#security-measures)
 - [Default Categories](#default-categories)
 - [Session](#session)
@@ -241,6 +242,34 @@ Sistem streak memberi penghargaan kepada pengguna yang mencatat transaksi secara
 - Ketika transaksi ditambahkan via `POST /api/transactions`, backend memeriksa apakah tanggal transaksi adalah **hari ini**.
   - Jika ya, fungsi `updateUserStreak()` akan dipicu.
   - Streak akan bertambah jika pengguna memiliki transaksi kemarin, atau reset ke 1 jika ada hari yang terlewat.
+
+---
+
+## Email System (Nodemailer)
+
+Tameru uses **Nodemailer** to handle automated email notifications.
+
+### Features
+- **Welcome Email**: Sent automatically upon successful registration.
+- **Password Reset**: Sends a secure link with a reset token to users who have forgotten their password.
+- **XSS Protection**: All user-provided names are escaped before being embedded in HTML email templates.
+
+### Configuration
+To enable emails, you must provide SMTP credentials in your environment variables:
+
+```env
+EMAIL_HOST=smtp.yourprovider.com
+EMAIL_PORT=587
+EMAIL_USER=your_email@example.com
+EMAIL_PASS=your_app_password
+APP_NAME=Tameru
+```
+
+> [!TIP]
+> For development, you can use [Mailtrap](https://mailtrap.io/) to capture emails without sending them to real addresses. For production, use a service like SendGrid, Amazon SES, or a Gmail App Password.
+
+> [!IMPORTANT]
+> If deploying to **Vercel**, ensure you add these variables to the Vercel Dashboard. Do not use port 25, as it is usually blocked by cloud providers.
 
 ---
 

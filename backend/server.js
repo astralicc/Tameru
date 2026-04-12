@@ -14,12 +14,17 @@ const reportRoutes = require('./routes/reports');
 
 const app = express();
 
+// Trust proxy for Vercel/proxied environments
+app.set('trust proxy', 1);
+
+
 // Security Middleware
 app.use(helmet());
 app.use(cors({
-  origin: 'http://localhost:5173',
+  origin: process.env.FRONTEND_URL || 'http://localhost:5173',
   credentials: true
 }));
+
 app.use(express.json());
 
 // Rate Limiting
@@ -42,10 +47,11 @@ app.use(session({
   cookie: {
     maxAge: 1000 * 60 * 60 * 24 * 7, // 1 week
     httpOnly: true,
-    secure: false, // Set to true if using HTTPS usually
-    sameSite: 'lax'
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax'
   }
 }));
+
 
 // Routes
 app.use('/api/auth', authLimiter, authRoutes);

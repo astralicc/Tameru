@@ -9,12 +9,12 @@ async function initDB() {
       password: process.env.DB_PASSWORD || ''
     });
 
-console.log('Terhubung ke server MySQL.');
+    console.log('Terhubung ke server MySQL.');
 
     // Warning: We are dropping the old db to cleanly transition to V2
     await connection.query(`DROP DATABASE IF EXISTS tameru_db`);
     await connection.query(`CREATE DATABASE tameru_db`);
-console.log('Database tameru_db dibuat ulang.');
+    console.log('Database tameru_db dibuat ulang.');
 
     await connection.changeUser({ database: 'tameru_db' });
 
@@ -24,7 +24,7 @@ CREATE TABLE users (
         name VARCHAR(255) NOT NULL,
         email VARCHAR(255) NOT NULL UNIQUE,
         password_hash VARCHAR(255) NOT NULL,
-hitung_streak INT DEFAULT 0,
+        hitung_streak INT DEFAULT 0,
         terakhir_diperbarui_streak DATE NULL,
         reset_token VARCHAR(255) NULL,
         reset_token_expiry DATETIME NULL,
